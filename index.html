@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="greeting-section">
+                <h1 id="greeting-text">Good morning, Juned</h1>
+                <p id="current-date-time"></p>
+            </div>
+            <div class="balance-section">
+                <div class="main-balance">
+                    <span class="balance-label">Total Balance</span>
+                    <span class="balance-amount" id="total-balance">₹0.00</span>
+                </div>
+                <div class="account-balances">
+                    <div class="account-item">
+                        <span>Savings: </span>
+                        <span id="savings-balance">₹0.00</span>
+                    </div>
+                    <div class="account-item">
+                        <span>Current: </span>
+                        <span id="current-balance">₹0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Quick Add Section -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Quick Add</h2>
+            </div>
+            
+            <!-- Transaction Type Buttons -->
+            <div class="type-row">
+                <button id="btn-in" class="type-btn in">💰 INCOME</button>
+                <button id="btn-out" class="type-btn out">💸 EXPENSE</button>
+            </div>
+
+            <!-- Amount Input -->
+            <div class="form-row">
+                <input type="number" id="amount" placeholder="Enter amount (₹)" class="amount-input" step="0.01" required>
+            </div>
+
+            <!-- Details Toggle -->
+            <div class="details-section">
+                <button type="button" id="details-toggle" class="details-btn">+ Add Details</button>
+                <div id="details-content" class="details-content hidden">
+                    <div class="form-row">
+                        <input type="text" id="description" placeholder="Description (optional)" class="form-input">
+                    </div>
+                    <div class="form-row">
+                        <select id="category" class="form-input">
+                            <option value="">Select Category</option>
+                            <option value="Food">🍕 Food</option>
+                            <option value="Transport">🚗 Transport</option>
+                            <option value="Bills">📄 Bills</option>
+                            <option value="Entertainment">🎬 Entertainment</option>
+                            <option value="Shopping">🛒 Shopping</option>
+                            <option value="Health">🏥 Health</option>
+                            <option value="Education">📚 Education</option>
+                            <option value="Other">📦 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <input type="date" id="transaction-date" class="form-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Button -->
+            <button id="add-btn" class="submit">Add Transaction</button>
+        </section>
+
+        <!-- Monthly Summary -->
+        <section class="card">
+            <div class="card-header">
+                <h2>This Month</h2>
+            </div>
+            <div id="monthly-summary" class="monthly-summary">
+                <div class="summary-item income">
+                    <span class="summary-label">Total Income</span>
+                    <span class="summary-amount" id="monthly-income">₹0.00</span>
+                </div>
+                <div class="summary-item expense">
+                    <span class="summary-label">Total Expenses</span>
+                    <span class="summary-amount" id="monthly-expense">₹0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Transaction History</h2>
+                <div class="history-controls">
+                    <button id="view-toggle" class="link">View All</button>
+                    <button id="export-csv" class="link">Export CSV</button>
+                </div>
+            </div>
+            
+            <div id="history-list" class="history-list">
+                <div id="empty-state" class="empty-state">
+                    <p>No transactions yet. Add your first transaction above!</p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="pagination hidden">
+                <button id="prev-page" class="pagination-btn">← Previous</button>
+                <span id="page-info" class="page-info">Page 1 of 1</span>
+                <button id="next-page" class="pagination-btn">Next →</button>
+            </div>
+        </section>
+
+        <!-- EMI Tracker -->
+        <section class="card">
+            <div class="card-header">
+                <h2>EMI Tracker</h2>
+                <button id="add-emi-btn" class="link">+ Add EMI</button>
+            </div>
+            <div id="emi-list" class="emi-list">
+                <p class="empty-state">No EMIs added yet.</p>
+            </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Settings</h2>
+            </div>
+            <div class="settings">
+                <div class="setting-item">
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider"></span>
+                        Dark Mode
+                    </label>
+                </div>
+                
+                <div class="setting-item">
+                    <button id="edit-accounts" class="link">Edit Account Balances</button>
+                </div>
+                
+                <div class="setting-item">
+                    <button id="edit-limits" class="link">Edit Monthly Limits</button>
+                </div>
+                
+                <div class="setting-item">
+                    <button id="clear-data" class="danger">Clear All Data</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Chat Help Button -->
+    <button id="chat-toggle" class="chat-toggle">
+        <span class="chat-icon">💬</span>
+        <span class="chat-text">AI Help</span>
+    </button>
+
+    <!-- Chat Modal -->
+    <div id="chat-modal" class="modal hidden">
+        <div class="modal-card chat-modal-card">
+            <div class="chat-header">
+                <h3>AI Assistant</h3>
+                <button id="chat-close" class="close-btn">×</button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hi Juned! I'm your budget assistant. I can help you:
+                        <br>• Add or edit transactions
+                        <br>• Delete specific entries
+                        <br>• Analyze your spending
+                        <br>• Set budgets and goals
+                        <br><br>Try asking: "Show my expenses this month" or "Delete the last transaction"
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask me anything about your budget..." class="chat-input">
+                <button id="chat-send" class="chat-send-btn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button id="modal-close" class="close-btn">×</button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn btn--secondary">Cancel</button>
+                <button id="modal-save" class="btn btn--primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
